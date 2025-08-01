@@ -1,4 +1,3 @@
-// storage.js
 
 const STORAGE_KEY = 'todo-list-v2';
 

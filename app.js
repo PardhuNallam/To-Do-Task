@@ -7,7 +7,7 @@ class TodoApp {
   #todos = [];
 
   constructor() {
-    // DOM refs
+
     this.$form = document.getElementById('todoForm');
     this.$input = document.getElementById('todoInput');
     this.$list = document.getElementById('todoList');
@@ -91,7 +91,7 @@ class TodoApp {
     this.render();
   }
 
-  // Edit time: prompt user for new datetime-local string
+  // Edit time
   editTodoTime(id) {
     const todo = this.#todos.find((t) => t.id === id);
     if (!todo) return;
