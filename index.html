@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Concepts – To‑Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📝 To‑Do Task</h1>
+    <button id="darkModeToggle" aria-label="Toggle dark mode" class="dark-toggle">🌙</button>
+  </header>
+
+  <section class="todo-app">
+    <!-- Add To‑Do -->
+    <form id="todoForm">
+      <input
+        type="text"
+        id="todoInput"
+        placeholder="What do you need to do?"
+        autocomplete="off"
+        required
+      />
+      <input
+        type="datetime-local"
+        id="todoTime"
+        aria-label="Optional due time"
+      />
+      <button type="submit" aria-label="Add task">Add</button>
+    </form>
+
+    <!-- Task List -->
+    <ul id="todoList" class="todo-list"></ul>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button data-filter="all" class="filter-btn active">All</button>
+      <button data-filter="active" class="filter-btn">Active</button>
+      <button data-filter="completed" class="filter-btn">Completed</button>
+      <button id="clearCompleted">Clear Completed</button>
+    </div>
+  </section>
+
+  <!-- Quote of the Day—demonstrates async/await fetch -->
+  <blockquote id="quote"></blockquote>
+
+  <script type="module" src="app.js"></script>
+  <noscript>Your browser needs JavaScript enabled to run this app.</noscript>
+</body>
+</html>

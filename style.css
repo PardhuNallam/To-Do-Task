@@ -1,0 +1,218 @@
+/* Basic reset & theming */
+:root {
+  --bg: #f9fafa;
+  --primary: #1e90ff;
+  --text: #222;
+  --muted: #666;
+  --expired: crimson;
+  --dark-bg: #121212;
+  --dark-text: #eee;
+  --dark-muted: #999;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 2rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: static;
+}
+
+/* Dark mode toggle button */
+.dark-toggle {
+  position: absolute;
+  top: 0;
+  right: 0px;
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+body.dark .dark-toggle {
+  color: var(--dark-text);
+}
+
+/* Todo app container */
+.todo-app {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark .todo-app {
+  background: #222;
+  color: var(--dark-text);
+}
+
+/* Form */
+#todoForm {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+#todoInput {
+  flex: 1 1 150px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+body.dark #todoInput {
+  background: #333;
+  border-color: #555;
+  color: var(--dark-text);
+}
+
+#todoTime {
+  flex: 0 0 170px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+body.dark #todoTime {
+  background: #333;
+  border-color: #555;
+  color: var(--dark-text);
+}
+
+button {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.todo-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+  gap: 0.5rem;
+}
+
+body.dark .todo-item {
+  border-color: #444;
+}
+
+.todo-item:last-child {
+  border: none;
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+body.dark .todo-text.completed {
+  color: var(--dark-muted);
+}
+
+/* New: Time display next to task text */
+.todo-time {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+body.dark .todo-time {
+  color: var(--dark-muted);
+}
+
+/* Expired tasks show in red */
+.todo-time.expired {
+  color: var(--expired);
+  font-weight: bold;
+}
+
+/* Edit time button next to each task */
+.edit-time-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 1.1rem;
+  padding: 0 0.3rem;
+  transition: color 0.2s;
+}
+
+.edit-time-btn:hover {
+  color: #0a65c2;
+}
+
+/* Filters */
+.filters {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn.active {
+  background: var(--text);
+  color: #fff;
+}
+
+body.dark .filter-btn.active {
+  background: var(--dark-text);
+  color: var(--dark-bg);
+}
+
+#clearCompleted {
+  margin-left: auto;
+  background: crimson;
+}
+
+/* Quote */
+blockquote {
+  margin-top: 2rem;
+  max-width: 420px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+body.dark blockquote {
+  color: var(--dark-muted);
+}
